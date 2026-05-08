@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aesthetic Muse ✨ | Luxury Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ffb3c1;
+            --bg: #fff1f2;
+            --text: #444;
+            --card-bg: white;
+            --panel-bg: rgba(255, 255, 255, 0.8);
+            --accent: #ffccd5;
+        }
+
+        body.dark-mode {
+            --bg: #0f0c29;
+            --text: #fde2ff;
+            --card-bg: #1b1b2f;
+            --panel-bg: rgba(27, 27, 47, 0.9);
+            --secondary: #4d375d;
+            --accent: #242444;
+        }
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            margin: 0; background: var(--bg); 
+            color: var(--text); transition: 0.5s; 
+            overflow-x: hidden;
+        }
+
+        .sparkle-cursor {
+            position: fixed; width: 10px; height: 10px;
+            background: var(--primary); border-radius: 50%;
+            pointer-events: none; z-index: 9999;
+            box-shadow: 0 0 15px var(--primary);
+            transition: transform 0.1s;
+        }
+
+        .slider-container {
+            width: 100%;
+            overflow: hidden;
+            padding: 40px 0;
+            background: rgba(255, 77, 109, 0.05);
+        }
+        .slider-track {
+            display: flex;
+            width: calc(320px * 15); 
+            animation: scroll 40s linear infinite;
+            gap: 20px;
+        }
+        .slider-track:hover { animation-play-state: paused; }
+        .slide {
+            width: 300px;
+            height: 400px;
+            flex-shrink: 0;
+            border-radius: 20px;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-320px * 7.5)); }
+        }
+
+        header { text-align: center; padding: 40px 20px; }
+        h1 { font-family: 'Dancing Script', cursive; font-size: 5rem; color: var(--primary); margin: 0; }
+        #greeting { font-family: 'Playfair Display'; font-style: italic; opacity: 0.8; letter-spacing: 1px; }
+
+        .top-features { position: fixed; top: 20px; right: 20px; display: flex; gap: 15px; z-index: 1000; }
+        .icon-btn { 
+            background: var(--panel-bg); border: 1px solid var(--secondary);
+            padding: 12px; border-radius: 50%; cursor: pointer; font-size: 1.3rem;
+            backdrop-filter: blur(15px); transition: 0.3s;
+            display: flex; align-items: center; justify-content: center; width: 50px; height: 50px;
+        }
+        .icon-btn:hover { transform: translateY(-5px); background: var(--primary); color: white; }
+
+        .panel { 
+            display: flex; gap: 20px; justify-content: center; margin: 20px auto; 
+            flex-wrap: wrap; background: var(--panel-bg); padding: 30px;
+            border-radius: 60px; width: fit-content; backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        select, button.main-btn { 
+            padding: 15px 25px; border-radius: 30px; border: 1px solid var(--secondary); 
+            outline: none; background: var(--card-bg); color: var(--text);
+            font-size: 0.9rem; cursor: pointer; transition: 0.4s;
+        }
+
+        button.main-btn { background: var(--primary); color: white; border: none; font-weight: 700; letter-spacing: 1px; }
+        button.main-btn:hover { letter-spacing: 3px; background: #ff758f; }
+
+        #output { 
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+            gap: 40px; padding: 50px; max-width: 1400px; margin: auto;
+        }
+
+        .card { 
+            background: var(--card-bg); border-radius: 40px; overflow: hidden; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05); transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1); 
+            position: relative; border: 1px solid rgba(255,255,255,0.1);
+            opacity: 0; transform: translateY(30px);
+        }
+
+        .card:hover { transform: scale(1.05) translateY(-10px); box-shadow: 0 30px 60px rgba(255,77,109,0.2); }
+        .card img { width: 100%; height: 450px; object-fit: cover; }
+
+        .card-overlay {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, var(--card-bg));
+            padding: 30px 20px 20px;
+        }
+
+        .tone-badge {
+            background: var(--primary); color: white; padding: 5px 15px;
+            border-radius: 20px; font-size: 0.7rem; font-weight: 700;
+        }
+
+        #scrollTop {
+            position: fixed; bottom: 30px; right: 30px; display: none;
+            background: var(--primary); color: white; border: none;
+            width: 50px; height: 50px; border-radius: 50%; cursor: pointer;
+            z-index: 1000;
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body onmousemove="moveSparkle(event)">
+
+<div class="sparkle-cursor" id="sparkle"></div>
+
+<div class="top-features">
+    <button class="icon-btn" id="themeBtn" onclick="toggleDarkMode()">🌙</button>
+</div>
+
+<div class="slider-container">
+    <div class="slider-track">
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=500')"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1539109132314-3475d24c217b?w=500')"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=500')"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1485462537746-965f33f7f6a7?w=500')"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500')"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=500')"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500')"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1529139513065-07b3b1bfde91?w=500')"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500')"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1537832816519-689ad163238b?w=500')"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1531058022387-3233302ad93d?w=500')"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500')"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=500')"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=500')"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=500')"></div>
+    </div>
+</div>
+
+<header>
+    <h1 id="title">Aesthetic Muse</h1>
+    <p id="greeting">Loading your aesthetic...</p>
+</header>
+
+<div class="panel">
+    <select id="gender">
+        <option value="women">Princess 👑</option>
+        <option value="men">Prince 🤴</option>
+    </select>
+    <select id="occasion">
+        <option value="party">Party Look ✨</option>
+        <option value="office">Work Chic 💼</option>
+        <option value="wedding">Bridal/Groom 💍</option>
+    </select>
+    <select id="tone">
+        <option value="Fair">Fair Tone</option>
+        <option value="Medium">Medium Tone</option>
+        <option value="Deep">Deep Tone</option>
+    </select>
+    <button class="main-btn" onclick="render()">REVEAL MAGIC</button>
+</div>
+
+<div id="output"></div>
+
+<button id="scrollTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
+
+<script>
+const db = {
+    women: {
+        party: {
+            Fair: [
+                ["Pastel Pink Glam", "https://klothtrend.com/imgbook/product/t/20221003/16648031631788292589.jpg"],
+                ["Lavender Satin", "https://5.imimg.com/data5/SELLER/Default/2022/12/KE/XQ/AX/69577729/lavender-party-wear-satin-dress-1000x1000.png"],
+                ["Sky Blue Lehenga", "https://2.bp.blogspot.com/-sAOpj5r-nOI/V6mnsiNZRPI/AAAAAAAALeg/yucoIuUXTVcGsQSDIJwEDPDJIztakJnvQCLcB/s1600/beautiful-light-color-Bridesmaid-Lehengas.jpg"],
+                ["Mint Green Jacket Suit", "https://assets2.andaazfashion.com/media/catalog/product/cache/1/image/500x750/a12781a7f2ccb3d663f7fd01e1bd2e4e/e/m/embroidered-georgette-mint-green-jacket-style-suit-lstv119873-1.jpg"],
+                ["Beige Party Wear", "https://i.pinimg.com/originals/42/a8/45/42a845c49ad45f629da05f178c86b8ad.jpg"],
+                ["Peach Perfection", "https://i.etsystatic.com/38391019/r/il/efbc52/4949464303/il_fullxfull.4949464303_6wr2.jpg"]
+            ],
+            Medium: [
+                ["Mustard Yellow Gown", "https://assets2.andaazfashion.com/media/catalog/product/cache/1/image/500x750/a12781a7f2ccb3d663f7fd01e1bd2e4e/m/u/mustard-yellow-georgette-ombre-printed-gown-lstv121412-1.jpg"],
+                ["Emerald Satin Ballgown", "https://imsayingyes.com/wp-content/uploads/2023/07/1.-Strapless-Slit-Satin-Ballgown-in-emerald.jpg"],
+                ["Royal Blue Party Wear", "https://ae01.alicdn.com/kf/S2d8904ae875349beaf867cf0b7cb47e8y.jpg"],
+                ["Maroon Party Gown", "https://www.latestkurtidesigns.com/wp-content/uploads/2021/12/maroon-gown.jpg"],
+                ["Coral Designer Wear", "https://thechhavi.in/wp-content/uploads/2023/02/d8ef11270a8e781d1d23c0505fedd59b.jpg"],
+                ["Teal Chic Style", "https://i.pinimg.com/736x/7a/35/ec/7a35ecc14bd0b98511a685637ae2262b.jpg"]
+            ],
+            Deep: [
+                ["Ruby Red Satin", "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=800"],
+                ["Midnight Velvet", "https://images.unsplash.com/photo-1539109132314-3475d24c217b?w=800"]
+            ]
+        },
+        office: {
+            Fair: [
+                ["Pastel Pink Workwear", "https://www.memorandum.com/wp-content/uploads/2018/04/tibi-pastel-pink-double-breasted-suit-jacket-pleated-pants-classic-work-wear-girl-boss-style-nyc11.jpg"],
+                ["Lavender Office Suite", "https://i.etsystatic.com/26357678/r/il/93de31/6163071348/il_1080xN.6163071348_kpdu.jpg"],
+                ["Sky Blue Professional", "https://ae01.alicdn.com/kf/S5e3ef43a43a441eb84ed21769f67f0d2u.jpg"],
+                ["Mint Green Blazer", "https://i.etsystatic.com/41820113/r/il/5acaf7/4910812819/il_1080xN.4910812819_ndkd.jpg"],
+                ["Beige Office Style", "https://i.pinimg.com/736x/56/fa9/4c/56a94c90ad2adb61fc11d1303d75b728.jpg"],
+                ["Peach Smart Casual", "https://i.pinimg.com/originals/6c/bf/25/6cbf25bd15619bb22920adaf7c6ac461.jpg"]
+            ],
+            Medium: [
+                ["Mustard Work Suit", "https://i.etsystatic.com/26357678/r/il/93031d/6153075831/il_1080xN.6153075831_mjjl.jpg"],
+                ["Emerald Green Formal", "https://i.pinimg.com/736x/92/92/0a/92920a01120c64a33d041445a2d6947f.jpg"],
+                ["Royal Blue Office Suit", "https://www.dhresource.com/0x0/f2/albu/g17/M00/0A/11/rBVa4l_N4XOAXczsAAjREMALFtg588.jpg/royal-blue-women-ladies-formal-office-suits.jpg"],
+                ["Maroon Pencil Dress", "https://i.pinimg.com/originals/61/9b/38/619b380a5c40aee65e178503f2a2442e.jpg"],
+                ["Coral Office Co-ords", "https://www.lifecrust.com/wp-content/uploads/2017/07/pink-ansley-coords-in1719mtocoocrl-527-front.jpg"],
+                ["Teal Smart Formal", "https://i.pinimg.com/originals/45/08/db/4508dbe5e387c514fc76f888334a16bf.webp"]
+            ],
+            Deep: [
+                ["Bold Red Office", "https://artfasad.com/wp-content/uploads/2024/04/red-outfit-ideas-8-1.jpg"],
+                ["Gold Accent Workwear", "https://i.pinimg.com/originals/21/45/66/2145668fec1772eb23ca5331007184b1.jpg"],
+                ["Classic White Ensemble", "https://i1.wp.com/thehotjem.com/wp-content/uploads/2016/05/White-outfit3.jpg"],
+                ["Hot Pink Professional", "https://5.imimg.com/data5/SELLER/Default/2025/4/501549457/WC/RK/SK/121524491/8b0af1607a032197aa01906262ba1baa-500x500.jpg"]
+            ]
+        },
+        wedding: {
+            Fair: [
+                ["Ethereal Pink Gown", "https://i2.wp.com/bridalmusings.com/wp-content/uploads/2021/06/Teuta-Matoshi-Pastel-Ethereal-Gown-Wedding-Dress-Best-Pink-Wedding-Dresses-for-2021-2022-Brides-Bridal-Musings-1.jpeg"],
+                ["Lavender Wedding Saree", "https://i.pinimg.com/736x/53/ff/b3/53f5b3210722e2802bff58de32615d7e.jpg"],
+                ["Sky Blue Silk", "https://5.imimg.com/data5/SELLER/Default/2024/3/397863121/ZS/MC/LL/142907761/sky-blue-wedding-wear-pure-banarasi-silk-saree-1000x1000.jpeg"],
+                ["Mint Green Elegance", "https://i.pinimg.com/originals/08/a6/fd/08a6fdb871526120cbb73eb852e8f0b2.jpg"],
+                ["Beige Royal Train", "https://img.veaul.com/product/20060873ab585fb92551d7e66bf91b5b/luxury-gorgeous-beige-wedding-dresses-2019-a-line-princess-scoop-neck-beading-pearl-sequins-lace-flower-long-sleeve-backless-royal-train-560x560.jpg"],
+                ["Peach Saree", "https://i.pinimg.com/originals/f8/d1/fe/f8d1fe2311fa056fadd39c01301e6e75.jpg"]
+            ],
+            Medium: [
+                ["Mustard Wedding Look", "https://weddingsecrets.in/wp-content/uploads/2024/03/WhatsApp-Image-2024-03-18-at-10.50.34.jpeg"],
+                ["Emerald Bridal Lehenga", "https://5.imimg.com/data5/SELLER/Default/2023/9/134426543/RR/BS/RE/186523171/green-heavy-bridal-lehenga-1000x1000.jpg"],
+                ["Royal Blue Saree", "https://i.pinimg.com/originals/03/97/1c/03971cdd42a3d1285ddd7d6ad20e1fe9.jpg"]
+            ],
+            Deep: [["Royal Red Wedding", "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=800"]]
+        }
+    },
+    men: {
+        party: { Fair: [["Pastel Blazer", "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800"]], Medium: [], Deep: [] },
+        office: { Fair: [["Light Grey Formal", "https://images.unsplash.com/photo-1593032465175-481ac7f402a1?w=800"]], Medium: [], Deep: [] },
+        wedding: { Fair: [["Cream Sherwani", "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?w=800"]], Medium: [], Deep: [] }
+    }
+};
+
+const hour = new Date().getHours();
+const greetText = hour < 12 ? "Good Morning, Princess ✨" : hour < 18 ? "Good Afternoon, Muse ✨" : "Good Evening, Queen ✨";
+document.getElementById('greeting').innerText = greetText;
+
+function moveSparkle(e) {
+    const s = document.getElementById('sparkle');
+    s.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+}
+
+function toggleDarkMode() { 
+    const isDark = document.body.classList.toggle('dark-mode'); 
+    const btn = document.getElementById('themeBtn');
+    btn.innerText = isDark ? "☀️" : "🌙";
+}
+
+window.onscroll = function() {
+    document.getElementById("scrollTop").style.display = window.scrollY > 300 ? "block" : "none";
+};
+
+function render() {
+    const gender = document.getElementById("gender").value;
+    const occasion = document.getElementById("occasion").value;
+    const tone = document.getElementById("tone").value;
+    const output = document.getElementById("output");
+    output.innerHTML = "";
+    
+    const selection = (db[gender] && db[gender][occasion] && db[gender][occasion][tone]) || [];
+    
+    if(selection.length === 0) {
+        output.innerHTML = "<p style='text-align:center; width:100%; opacity:0.6;'>Magic is brewing for this selection! Check back soon. ✨</p>";
+    }
+
+    selection.forEach((item, i) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.style.animation = `fadeInUp 0.6s ease forwards ${i * 0.1}s`;
+        card.innerHTML = `
+            <img src="${item[1]}" alt="${item[0]}" onerror="this.src='https://via.placeholder.com/300x450?text=Aesthetic+Look'">
+            <div class="card-overlay">
+                <span class="tone-badge">${tone} Essence</span>
+                <h3 style="margin:10px 0 0;">${item[0]}</h3>
+            </div>
+        `;
+        output.appendChild(card);
+    });
+}
+render();
+</script>
+</body>
+</html>
